@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>asset-engine — the asset acceleration layer for agents</title>
+<meta name="description" content="asset-engine 100-second visual ad: give your agent a corpus and a goal, and it searches, checks out, builds and deposits on its own. Engine accelerates assets; assets accelerate content.">
+<meta name="theme-color" content="#02060c">
+<meta property="og:title" content="asset-engine — the asset acceleration layer for agents">
+<meta property="og:description" content="No asset micromanagement. Give a goal, and your agent searches, checks out, builds and deposits with its own knowledge. 100-second visual ad · live web version.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cooper-atelier.github.io/asset-engine-ad-web-en/">
+<meta property="og:image" content="https://cooper-atelier.github.io/asset-engine-ad-web-en/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="asset-engine — the asset acceleration layer for agents">
+<meta name="twitter:description" content="100-second visual ad · live WebGL web version + 720p MP4">
+<meta name="twitter:image" content="https://cooper-atelier.github.io/asset-engine-ad-web-en/assets/poster.jpg">
+<link rel="canonical" href="https://cooper-atelier.github.io/asset-engine-ad-web-en/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/hero.jpg">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="asset-engine">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">asset<span>-</span>engine</span>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-sub mono">AGENT ASSET LAYER</span>
+    </a>
+    <div class="header-right mono">
+      <span class="header-dur">01:40</span>
+      <a class="header-github" href="https://github.com/cooper-atelier/asset-engine" target="_blank" rel="noopener">GITHUB <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="stage-wrap">
+      <section class="player" id="player" aria-label="asset-engine 100-second visual ad">
+        <div class="screen" id="screen">
+          <iframe id="film" title="asset-engine — 100-second visual ad" width="1920" height="1080" scrolling="no" hidden></iframe>
+          <video id="video" playsinline preload="metadata" poster="assets/poster.jpg" hidden></video>
+
+          <div class="paused-indicator" aria-hidden="true">
+            <span>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.4v13.2L19 12 8 5.4Z"/></svg>
+            </span>
+          </div>
+
+          <div class="intro is-loading" id="intro">
+            <div class="intro-inner">
+              <div class="intro-kicker mono">A 100-SECOND FILM · 2026</div>
+              <h1 class="intro-logo">asset<span>-</span>engine</h1>
+              <div class="intro-tag">The asset acceleration layer for agents</div>
+              <div class="intro-thesis mono">ASSETS ACCELERATED&nbsp;&nbsp;→&nbsp;&nbsp;CONTENT ACCELERATED</div>
+              <p class="intro-pitch">Give your agent a corpus and a goal.<br>It searches, checks out, builds and deposits on its own.</p>
+              <div class="intro-actions">
+                <button class="btn-play" id="playIntro" type="button" disabled>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4v13.2L19 12 8 5.4Z"/></svg>
+                  <span>Play film</span>
+                  <span class="btn-dur mono">01:40</span>
+                </button>
+                <a class="intro-ghost" href="https://github.com/cooper-atelier/asset-engine" target="_blank" rel="noopener">github.com/cooper-atelier/asset-engine ↗</a>
+              </div>
+              <div class="intro-status mono"><span class="status-dot" aria-hidden="true"></span><span id="statusText">Loading real-time scene…</span></div>
+            </div>
+            <div class="intro-stamp mono"><span class="live-dot" aria-hidden="true"></span>LIVE RENDER · WEBGL / CANVAS / CSS</div>
+          </div>
+        </div>
+
+        <div class="transport" id="transport" role="group" aria-label="Playback controls">
+          <button class="ctl ctl-main" id="toggleBtn" type="button" aria-label="Play" title="Play / pause (Space)">
+            <svg class="ico ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4v13.2L19 12 8 5.4Z"/></svg>
+            <svg class="ico ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.6" y="5" width="3.6" height="14" rx=".6"/><rect x="13.8" y="5" width="3.6" height="14" rx=".6"/></svg>
+            <svg class="ico ico-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1"/><path d="M19.5 4.8v4.4h-4.4"/></svg>
+          </button>
+          <div class="scrub-wrap">
+            <input id="scrub" class="scrub" type="range" min="0" max="100" step="0.01" value="0" aria-label="Playback position">
+          </div>
+          <div class="time mono" aria-live="off"><span id="curTime">00:00</span><span class="sep">/</span><span>01:40</span></div>
+          <button class="ctl" id="muteBtn" type="button" aria-label="Mute" title="Mute (M)">
+            <svg class="ico ico-vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4v-5Z" fill="currentColor" stroke="none"/><path d="M15.4 8.7a4.8 4.8 0 0 1 0 6.6M18 6.2a8.3 8.3 0 0 1 0 11.6"/></svg>
+            <svg class="ico ico-vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4v-5Z" fill="currentColor" stroke="none"/><path d="m15.8 9.6 4.4 4.8M20.2 9.6l-4.4 4.8"/></svg>
+          </button>
+          <button class="ctl" id="fsBtn" type="button" aria-label="Fullscreen" title="Fullscreen (F)">
+            <svg class="ico ico-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/></svg>
+            <svg class="ico ico-fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5V9H4.5M19.5 9H15V4.5M15 19.5V15h4.5M4.5 15H9v4.5"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <div class="meta-row mono">
+        <span>100 SEC · REAL-TIME WEBGL + CANVAS · 1920×1080 / 30 FPS</span>
+        <span class="meta-links">
+          <a href="assets/asset-engine_ad_720p.mp4" download>Download 720p MP4</a>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <a href="https://github.com/cooper-atelier/asset-engine-ad-source-en" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+        </span>
+      </div>
+    </div>
+    <p class="page-note">Give your agent a corpus and a goal. It searches, checks out, builds and deposits on its own.<br><span>Engine accelerates assets; assets accelerate content.</span></p>
+  </main>
+
+  <footer class="site-footer mono">
+    <span>ASSET-ENGINE&nbsp;&nbsp;·&nbsp;&nbsp;100-SECOND FILM&nbsp;&nbsp;·&nbsp;&nbsp;2026</span>
+    <span class="foot-credit">IMAGES&nbsp;&nbsp;·&nbsp;&nbsp;WIKIMEDIA COMMONS&nbsp;&nbsp;·&nbsp;&nbsp;PD / CC0 / CC BY 2.0</span>
+  </footer>
+</div>
+
+<noscript>
+  <div class="noscript">JavaScript is required for the live web version. You can also <a href="assets/asset-engine_ad_720p.mp4">download the 720p MP4</a>.</div>
+</noscript>
+<script src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>asset-engine — the asset accelerator for agents</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <div id="shade"></div>
+
+  <!-- ======================= SCENE 0 : HUMAN → AGENT ======================= -->
+  <section class="scene" id="s0">
+    <div class="eyebrow mono s0-eyebrow">00 / HOW YOU TRIGGER IT</div>
+    <h1 class="s0-title">Talk to your agent.</h1>
+    <div class="s0-sub" id="s0-sub">Two things from you: the tool and the files. Then just say what to make.</div>
+    <div class="chat" id="s0-chat">
+      <div class="chat-bar mono">
+        <span class="term-dots">● ● ●</span>
+        <span>HUMAN → AGENT</span>
+        <span class="chat-status" id="s0-status">CHANNEL OPEN</span>
+      </div>
+      <div class="chat-body">
+        <div class="msg you" id="s0-m1">
+          <span class="who mono">YOU</span>
+          <div class="bubble"><span id="s0-t1"></span><span class="cursor" id="s0-c1">▌</span></div>
+        </div>
+        <div class="msg agent" id="s0-a1">
+          <span class="who mono">AGENT</span>
+          <div class="reply mono"><span class="ok">✓</span> <span id="s0-r1">asset-engine ready</span></div>
+        </div>
+        <div class="msg you" id="s0-m2">
+          <span class="who mono">YOU</span>
+          <div class="bubble"><span id="s0-t2"></span><span class="cursor" id="s0-c2">▌</span></div>
+        </div>
+        <div class="msg agent" id="s0-a2">
+          <span class="who mono">AGENT</span>
+          <div class="reply mono"><span class="ok">✓</span> <span id="s0-r2">Files ingested · corpus ready</span></div>
+        </div>
+        <div class="chat-divider mono" id="s0-div"><span>THEN</span></div>
+        <div class="msg you" id="s0-m3">
+          <span class="who mono">YOU</span>
+          <div class="bubble"><span id="s0-t3"></span><span class="cursor" id="s0-c3">▌</span></div>
+        </div>
+        <div class="msg agent" id="s0-a3">
+          <span class="who mono">AGENT</span>
+          <div class="reply mono"><span class="ok">▸</span> <span id="s0-r3">Goal received · sourcing from local corpus</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="s0-foot mono" id="s0-foot">① INSTALL&nbsp;&nbsp;&nbsp;② INGEST FILES&nbsp;&nbsp;&nbsp;③ JUST SAY WHAT TO MAKE</div>
+  </section>
+
+  <!-- ======================= SCENE 1 : HANDOFF ======================= -->
+  <section class="scene" id="s1">
+    <div class="s1-head">
+      <div class="eyebrow mono">01 / HANDOFF</div>
+      <h1 class="h-lg">Don't direct assets.<br>Just set the goal.</h1>
+      <div class="s1-sub" id="s1-sub">Give the agent a corpus. It searches with its own knowledge.</div>
+    </div>
+    <div class="agent-view" id="s1-view">
+      <div class="av-bar mono">
+        <span class="av-tag"><i></i> AGENT POV</span>
+        <span id="s1-state">PARSING GOAL</span>
+        <span class="av-right">LOCAL CORPUS · 32,476 ASSETS</span>
+      </div>
+      <div class="av-body">
+        <div class="goal-card" id="s1-goal">
+          <div class="mono tag">TASK RECEIVED</div>
+          <div class="goal-text">Make a short film on “Gothic universities”</div>
+        </div>
+        <div class="parse-lines mono">
+          <div id="s1-p1"><b>PARSE</b> gothic · university · manuscript · print</div>
+          <div id="s1-p2"><b>PLAN</b>&nbsp; search → match → checkout → build → deposit</div>
+          <div id="s1-p3"><b>NOTE</b>&nbsp; human gave no asset list</div>
+        </div>
+        <div class="intent-chips mono" id="s1-chips">
+          <span>gothic</span><span>university</span><span>print</span><span>publishable</span>
+        </div>
+        <div class="s1-stream mono" id="s1-stream"><span class="prompt">▸</span> agent is searching the local corpus…</div>
+      </div>
+    </div>
+    <div class="s1-note mono" id="s1-note">The human didn't pick a single image.</div>
+  </section>
+
+  <!-- ======================= SCENE 2 : THE ACCELERATION ======================= -->
+  <section class="scene" id="s2">
+    <div class="s2-head">
+      <div class="eyebrow mono">02 / THE ACCELERATION</div>
+      <h1 class="s2-h1">Engine accelerates assets.<br><span class="cyan">Assets accelerate content.</span></h1>
+      <div class="s2-sub" id="s2-sub">Why faster? You stop specifying assets. The agent searches with its own knowledge.</div>
+    </div>
+    <div class="s2-cards" id="s2-cards">
+      <div class="s2-card" data-i="0">
+        <div class="k mono">01 · HUMAN</div>
+        <div class="t">Give the goal</div>
+        <div class="d">What to make, and for whom.<br>No asset checklist.</div>
+      </div>
+      <div class="s2-card" data-i="1">
+        <div class="k mono">02 · AGENT</div>
+        <div class="t">Finds and matches</div>
+        <div class="d">Searches, compares, decides —<br>with its own knowledge.</div>
+      </div>
+      <div class="s2-card" data-i="2">
+        <div class="k mono">03 · ENGINE</div>
+        <div class="t">Makes assets usable</div>
+        <div class="d">Local, searchable, licensed,<br>credited, reusable.</div>
+      </div>
+      <div class="s2-card" data-i="3">
+        <div class="k mono">04 · FLYWHEEL</div>
+        <div class="t">Output flows back</div>
+        <div class="d">Every job enriches the corpus.<br>The next run starts faster.</div>
+      </div>
+    </div>
+    <div class="s2-loop" id="s2-loop">
+      <span class="loop-node">GOAL</span><i>→</i>
+      <span class="loop-node">AGENT SEARCH</span><i>→</i>
+      <span class="loop-node">ENGINE</span><i>→</i>
+      <span class="loop-node">CONTENT</span><i>→</i>
+      <span class="loop-node">DEPOSIT</span><i>→</i>
+      <span class="loop-node hot">CORPUS +</span>
+    </div>
+    <div class="s2-quote" id="s2-quote">As engine and agent mesh, the corpus grows richer and holds more assets —<br><b>assets get faster, and so does content.</b></div>
+  </section>
+
+  <!-- ======================= SCENE 3 : AGENT SEARCH + MATCH ======================= -->
+  <section class="scene" id="s3">
+    <div class="s3-head">
+      <div class="eyebrow mono">03 / AGENT POV · SEARCH + MATCH</div>
+      <h1 class="h-lg" id="s3-h1">Agent searches. Compares. Chooses.</h1>
+      <div class="s3-sub" id="s3-sub">You gave only a theme. The agent decides what to query and which asset to pick.</div>
+    </div>
+    <div class="agent-view s3-stage" id="s3-stage">
+      <div class="av-bar mono">
+        <span class="av-tag"><i></i> AGENT POV</span>
+        <span id="s3-state">CANDIDATES</span>
+        <span class="av-right">12 CANDIDATES · CURATED SET</span>
+      </div>
+      <div class="s3-grid" id="s3-grid"></div>
+      <div class="s3-scan" id="s3-scan"></div>
+      <div class="s3-fscan" id="s3-fscan"><div class="s3-fscan-bar" id="s3-fscan-bar"></div></div>
+      <div class="s3-pick mono" id="s3-pick">AGENT PICK&nbsp;&nbsp;·&nbsp;&nbsp;#93&nbsp;&nbsp;·&nbsp;&nbsp;score −48.00</div>
+      <div class="s3-meta" id="s3-meta">
+        <div class="meta-kicker mono">AGENT MATCH · #93</div>
+        <div class="meta-title">Daniel Maclise<br>Caxton Showing the First Specimen of His Printing</div>
+        <div class="meta-chips mono"><span>PD</span><span>CURATED</span><span>PUBLISHABLE</span><span>GOTHIC</span></div>
+        <div class="meta-copy">Source, license, resolution, tags —<br>all local.<br>No manual tile-by-tile review.</div>
+        <div class="meta-reason mono" id="s3-reason">WHY #93 — gothic + print + university</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SCENE 4 : USE + BUILD ======================= -->
+  <section class="scene" id="s4">
+    <div class="s4-head">
+      <div class="eyebrow mono">04 / AGENT POV · USE + BUILD</div>
+      <h1 class="h-lg">Use it with credit.<br><span class="cyan">Then start building.</span></h1>
+      <div class="s4-sub" id="s4-sub">The agent doesn't just find assets. It makes something new from them.</div>
+    </div>
+    <div class="s4-rail" id="s4-rail">
+      <div class="rail-title mono">CHECKED OUT · CREDITS ATTACHED</div>
+      <div class="rail-card" data-i="0">
+        <img src="assets/library/caxton.jpg" alt="">
+        <div class="rc-meta"><b>#93 · Caxton</b><span>PD · Daniel Maclise</span></div>
+      </div>
+      <div class="rail-card" data-i="1">
+        <img src="assets/library/paris_doctors.jpg" alt="">
+        <div class="rc-meta"><b>#54 · Doctors</b><span>PD · Étienne Colaud</span></div>
+      </div>
+      <div class="rail-card" data-i="2">
+        <img src="assets/library/01_gothic-architecture-in-france-england-and-italy-1915-147.jpg" alt="">
+        <div class="rc-meta"><b>#30 · Gothic</b><span>PD · Internet Archive</span></div>
+      </div>
+      <div class="rail-credit mono" id="s4-credit">CREDITS.md ▸ Maclise · Colaud · Internet Archive</div>
+    </div>
+    <div class="build-stage" id="s4-build">
+      <div class="build-bar mono">
+        <span>AGENT BUILD / keyframe_07</span>
+        <span id="s4-status">LAYERS 0 / 5</span>
+      </div>
+      <div class="build-canvas" id="s4-canvas">
+        <img src="output/gothic_keyframe_en.webp" id="s4-output" alt="">
+        <div class="build-guide" id="s4-guide"></div>
+        <div class="build-scan" id="s4-scan"></div>
+        <div class="build-tag mono" id="s4-tag">LAYER 1 · HERO #93</div>
+      </div>
+      <div class="build-layers mono" id="s4-layers">
+        <span class="bl" data-i="0">01 HERO #93</span>
+        <span class="bl" data-i="1">02 INSET #54</span>
+        <span class="bl" data-i="2">03 SEAL 1292</span>
+        <span class="bl" data-i="3">04 TYPE / GRID</span>
+        <span class="bl" data-i="4">05 CREDITS</span>
+      </div>
+      <div class="build-out mono" id="s4-outfile">OUTPUT ▸ output/gothic_keyframe.png</div>
+    </div>
+    <div class="s4-quote" id="s4-quote">Every asset used keeps its author and license.</div>
+  </section>
+
+  <!-- ======================= SCENE 5 : DEPOSIT ======================= -->
+  <section class="scene" id="s5">
+    <div class="s5-head">
+      <div class="eyebrow mono">05 / AGENT POV · DEPOSIT</div>
+      <h1 class="h-lg">Output returns to the corpus.</h1>
+      <div class="s5-sub">This job's result becomes an asset the next job can search directly.</div>
+    </div>
+    <div class="s5-view" id="s5-view">
+      <div class="dep-left">
+        <div class="dep-file" id="s5-file">
+          <img src="output/gothic_keyframe_en.webp" alt="">
+          <div class="dep-file-cap mono"><span>gothic_keyframe.png</span><span id="s5-newid">NEW · #32477</span></div>
+        </div>
+        <div class="dep-pipeline mono">
+          <span class="dep-step" data-i="0">DEDUPE</span><i>→</i>
+          <span class="dep-step" data-i="1">IDENTITY</span><i>→</i>
+          <span class="dep-step" data-i="2">INDEX</span><i>→</i>
+          <span class="dep-step" data-i="3">SHELVED</span>
+        </div>
+      </div>
+      <div class="dep-right">
+        <div class="dep-counter">
+          <div class="mono k">ASSETS IN CORPUS</div>
+          <div class="counter-n" id="s5-count">32,476</div>
+          <div class="counter-d mono" id="s5-delta">+1 · TAGS 3,525 → 3,526</div>
+        </div>
+        <div class="dep-facts mono" id="s5-facts">
+          <div><span>asset_id</span><b>32477</b></div>
+          <div><span>sha256</span><b>988c643be3a2…</b></div>
+          <div><span>license</span><b>PD</b></div>
+          <div><span>root</span><b>ad_demo / studies/gothic</b></div>
+          <div><span>search</span><b>gothic_keyframe → #32477</b></div>
+        </div>
+        <div class="dep-hit mono" id="s5-hit">▸ The agent can already find it.</div>
+      </div>
+    </div>
+    <div class="s5-quote" id="s5-quote">Every completed job makes the corpus a little richer.</div>
+  </section>
+
+  <!-- ======================= SCENE 6 : FLYWHEEL ======================= -->
+  <section class="scene" id="s6">
+    <div class="s6-left" id="s6-left">
+      <div class="eyebrow mono">06 / THE FLYWHEEL</div>
+      <h1 class="h-lg s6-h1">Why does it get faster?</h1>
+      <div class="s6-copy" id="s6-copy1">You stop telling the agent which assets to find.</div>
+      <div class="s6-copy" id="s6-copy2">The agent searches with its own knowledge;<br>the engine hands it usable assets.</div>
+      <div class="s6-copy" id="s6-copy3">The longer engine and agent work together, the more used and newly made assets return to the corpus.</div>
+      <div class="s6-thesis mono" id="s6-thesis">Richer corpus → more assets → faster matches → faster content</div>
+    </div>
+    <div class="s6-wheel" id="s6-wheel">
+      <div class="fw-ring r1"></div>
+      <div class="fw-ring r2"></div>
+      <div class="fw-orbit" id="s6-orbit"></div>
+      <div class="fw-core">
+        <div class="mono fw-core-k">ENGINE × AGENT</div>
+        <div class="fw-core-b">Faster<br>every loop</div>
+        <div class="mono fw-core-c" id="s6-cycle">CYCLE 01</div>
+      </div>
+      <div class="fw-node n1"><b>AGENT</b><span>searches with knowledge</span></div>
+      <div class="fw-node n2"><b>ENGINE</b><span>search · rights · store</span></div>
+      <div class="fw-node n3"><b>CONTENT</b><span>builds new content</span></div>
+      <div class="fw-node n4"><b>CORPUS</b><span>gets richer</span></div>
+    </div>
+    <div class="s6-foot mono" id="s6-foot">ASSETS ACCELERATED&nbsp;&nbsp;→&nbsp;&nbsp;CONTENT ACCELERATED</div>
+  </section>
+
+  <!-- ======================= SCENE 7 : CLOSING ======================= -->
+  <section class="scene" id="s7">
+    <div class="s7-lines" id="s7-lines">
+      <div class="s7-pre" id="s7-pre">Give your agent a corpus.</div>
+      <div class="s7-main" id="s7-main">It finds. It uses. It returns.</div>
+      <div class="s7-sub" id="s7-sub">You just say what to make.</div>
+    </div>
+    <div class="s7-brand" id="s7-brand">
+      <div class="logo-word small">asset<span>-</span>engine</div>
+      <div class="s7-tag">The asset acceleration layer for agents</div>
+      <div class="s7-pillars mono">SEARCH&nbsp;&nbsp;·&nbsp;&nbsp;USE&nbsp;&nbsp;·&nbsp;&nbsp;CREDIT&nbsp;&nbsp;·&nbsp;&nbsp;DEPOSIT</div>
+      <div class="s7-thesis mono">ASSETS ACCELERATED&nbsp;&nbsp;→&nbsp;&nbsp;CONTENT ACCELERATED</div>
+      <div class="s7-repo mono">github.com/cooper-atelier/asset-engine</div>
+      <div class="s7-cta mono">Tell your agent: use asset-engine for [what you want to make]</div>
+      <div class="s7-credit mono">IMAGES&nbsp;&nbsp;·&nbsp;&nbsp;WIKIMEDIA COMMONS&nbsp;&nbsp;·&nbsp;&nbsp;PD / CC0 / CC BY 2.0</div>
+    </div>
+  </section>
+
+  <!-- ======================= GLOBAL FX / HUD ======================= -->
+  <div id="sweep"></div>
+  <div id="flash"></div>
+  <div id="vignette"></div>
+  <div id="scan"></div>
+  <div id="grain"></div>
+
+  <aside class="cmd-panel" id="cmd-panel">
+    <div class="cmd-head mono">
+      <span class="cmd-dot"></span><span>AGENT SHELL</span>
+      <span class="cmd-path">~/asset-engine</span>
+    </div>
+    <div class="cmd-body" id="cmd-body"></div>
+    <div class="cmd-foot mono">
+      <span class="foot-dot"></span><span>AGENT ACTIVE</span>
+      <span class="foot-right">LOCAL&nbsp;&nbsp;·&nbsp;&nbsp;<b id="cmd-assets">32,476</b> ASSETS</span>
+    </div>
+  </aside>
+
+  <div class="hud mono" id="hud-tl">
+    <span class="brand-mark"></span>
+    <span class="brand-txt">ASSET-ENGINE</span><span class="brand-sep">/</span><span class="brand-sub">AGENT ASSET LAYER</span>
+  </div>
+
+  <div class="hud mono" id="hud-bl">SEARCH&nbsp;&nbsp;·&nbsp;&nbsp;USE&nbsp;&nbsp;·&nbsp;&nbsp;CREDIT&nbsp;&nbsp;·&nbsp;&nbsp;DEPOSIT</div>
+  <div class="hud mono" id="hud-br"><span id="hud-time">00:00:00:00</span></div>
+  <div id="hud-progress"><div id="hud-progress-fill"></div></div>
+  <div class="brk tl"></div><div class="brk tr"></div><div class="brk bl"></div><div class="brk br"></div>
+  <div id="blackout"></div>
+</div>
+<script>
+(function () {
+  function send(msg) {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'film-error', message: String(msg || 'unknown error') }, '*');
+    }
+  }
+  window.addEventListener('error', function (e) {
+    send(e.message || (e.error && e.error.message) || 'script error');
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    send((e.reason && e.reason.message) || e.reason || 'unhandled rejection');
+  });
+})();
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
